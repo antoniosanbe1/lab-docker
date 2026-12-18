@@ -1,0 +1,7 @@
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+antoniosanbe1/lab-docker:v1       6abae3b08118       1.22GB          357MB        
+biocontainers/blast:v2.2.31_cv2   238717ec6983       2.99GB          831MB        
+docker/getting-started:latest     d79336f4812b       73.9MB         21.4MB        
+hello-world:latest                8c1bdbe92e92       25.9kB         9.49kB        
+python:3.11-slim                  7032841967d0        189MB         47.8MB   U    
+ubuntu:latest                     a8417def3fc3        163MB         45.9MB        
