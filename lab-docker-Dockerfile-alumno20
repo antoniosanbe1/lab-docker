@@ -1,0 +1,22 @@
+# Lab 7 (extra): imagen reproducible para ejecutar el notebook del Lab 5
+# Base: Python 3.11 slim, fijada por su digest (huella sha256) para que
+# siempre se use exactamente la misma imagen base.
+FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+
+# Paquetes con versiones fijadas (las de la imagen v1, obtenidas con pip freeze).
+# --no-cache-dir: no guardar la cache de pip dentro de la imagen (imagen mas pequena).
+RUN pip install --no-cache-dir \
+    ipython==9.19.1 \
+    jupyter==1.1.1 \
+    llvmlite==0.50.0 \
+    numba==0.68.1 \
+    numpy==2.4.6
+
+# Directorio de trabajo y notebook (se copia DESPUES de instalar los paquetes:
+# si cambia el notebook, Docker reutiliza la capa de pip de la cache).
+WORKDIR /app
+COPY reduc-operation-array-par-alumno20.ipynb /app/
+
+# Comando por defecto: ejecutar el notebook con 10^5 elementos.
+# Se escribe 100000 (no 10**5) porque el notebook solo acepta argumentos numericos.
+CMD ["ipython", "/app/reduc-operation-array-par-alumno20.ipynb", "100000"]
